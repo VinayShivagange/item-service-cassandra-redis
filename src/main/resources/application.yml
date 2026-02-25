@@ -1,0 +1,55 @@
+spring:
+  application:
+    name: item-service
+  
+  # Cassandra Configuration
+  data:
+    cassandra:
+      keyspace-name: item_keyspace
+      contact-points: localhost
+      port: 9042
+      local-datacenter: datacenter1
+      schema-action: CREATE_IF_NOT_EXISTS
+    # Redis Configuration
+    redis:
+      host: localhost
+      port: 6379
+      password: # Optional, set if Redis has password
+      timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  
+  # Cache Configuration
+  cache:
+    type: redis
+    redis:
+      time-to-live: 3600000 # 1 hour in milliseconds
+      cache-null-values: false
+
+server:
+  port: 8080
+
+# Rate Limiting Configuration (Token Bucket)
+rate-limit:
+  enabled: true
+  max-tokens: 100 # Maximum tokens in bucket
+  refill-rate: 100 # Tokens to add per refill period
+  refill-period-seconds: 60 # Refill period in seconds
+  tokens-per-request: 1 # Tokens consumed per request
+
+# OAuth2 Configuration
+oauth2:
+  issuer-uri: http://localhost:8080
+  client-id: item-service-client
+  client-secret: item-service-secret
+  token-validity-seconds: 3600
+  refresh-token-validity-seconds: 86400
+
+# Item Service Configuration
+item:
+  cache:
+    enabled: true
+    ttl-seconds: 3600 # 1 hour
